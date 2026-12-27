@@ -368,7 +368,8 @@ local mouse_pan = function ()
 		end
 
 		if updateCrop then
-			updateFilters()
+			setShaderParam('VIEW', packedView())
+			writeHeadPositionChange()
 		end
 
 	end

@@ -36,7 +36,7 @@ local opts = {
 	["mouse_pan"]="mouse_move",
 	["show_help"]="?",
 	["osc"]="no",
-	["toggle_osc"]="w",
+	-- ["toggle_osc"]="w",
 	["fullscreen"]="yes",
 	["osd-font-size"]=30
 }
@@ -315,9 +315,12 @@ end
 local mouse_btn0_cb = function ()
 	dragging = not dragging
 	if dragging then
+		osc_on = mp.get_property("osc") == "yes"
 		mp.set_property("cursor-autohide", "always")
+		mp.set_property("osc", "no")
 	else
 		mp.set_property("cursor-autohide", saved_props["cursor-autohide"])
+		mp.set_property("osc", osc_on and "yes" or "no")
 	end 
 end
 
@@ -375,11 +378,11 @@ local mouse_pan = function ()
 	end
 end
 
-local toggle_osc = function()
-    local current = mp.get_property_bool("osc")
-    mp.set_property_bool("osc", not current)
-    mp.osd_message("OSC: " .. (not current and "ON" or "OFF"), 1)
-end
+-- local toggle_osc = function()
+--     local current = mp.get_property_bool("osc")
+--     mp.set_property_bool("osc", not current)
+--     mp.osd_message("OSC: " .. (not current and "ON" or "OFF"), 1)
+-- end
 
 local increment_res = function(inc)
 	res = res+inc
@@ -536,8 +539,8 @@ local build_help_string = function()
 	binding_by_name("toggle_smooth"), 	" = toggle mouse smoothing\n",
 	binding_by_name("new_log_session"),	" = start/stop motion recording\n",
 	binding_by_name("cycle_input"), ",", binding_by_name("cycle_output"), " = cycle in and out projections\n",
-	binding_by_name("reset_view"), " = center view\n",
-	binding_by_name("toggle_osc"), " = toggle playback UI\n",
+	binding_by_name("reset_view"), " = center view\n" -- ,
+	-- binding_by_name("toggle_osc"), " = toggle playback UI\n",
 	})
 end
 
@@ -756,7 +759,7 @@ bindings = {
 	[opts.grab_mouse]		=	{name="grab_mouse",			fn=mouse_btn0_cb		},
 	[opts.mouse_pan]		=	{name="mouse_pan",			fn=mouse_pan			},
 	[opts.show_help]		=	{name="show_help",			fn=showHelp				},
-	[opts.toggle_osc]       =   {name="toggle_osc",         fn=toggle_osc},
+	-- [opts.toggle_osc]       =   {name="toggle_osc",         fn=toggle_osc},
 }
 
 local register_toggle_key = function ()

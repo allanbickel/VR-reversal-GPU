@@ -19,7 +19,7 @@ local opts = {
 	["easy_crop"]="c",
 	["res_up"]="y",
 	["res_down"]="h",
-	["res"]=20,
+	["res"]=1,
 	["zoom_in"]="=",
 	["zoom_out"]="-",
 	["wzoom_out"]="WHEEL_DOWN",

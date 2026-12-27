@@ -19,6 +19,7 @@ local opts = {
 	["easy_crop"]="c",
 	["res_up"]="y",
 	["res_down"]="h",
+	["res"]=20,
 	["zoom_in"]="=",
 	["zoom_out"]="-",
 	["wzoom_out"]="WHEEL_DOWN",
@@ -89,7 +90,7 @@ local init_dfov = 0.0
 
 
 local doit = 0.0
-local res  = 1.0
+local res  = opts.res
 local dragging = false
 
 local smoothMouse = true
